@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HM工作室-旧版迷你世界下载平台</title>
+  <!-- 引入Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- 配置Tailwind自定义主题 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            secondary: '#6B7280',
+            dark: '#1F2937',
+            light: '#F9FAFB'
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <!-- 自定义工具类 -->
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .card-shadow {
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+      }
+      .btn-hover {
+        @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5;
+      }
+    }
+  </style>
+  <style>
+    /* 基础动画 */
+    .fade-in {
+      animation: fadeIn 0.5s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    /* 平滑滚动 */
+    html {
+      scroll-behavior: smooth;
+    }
+    /* 加载动画 */
+    .loader {
+      border-top-color: #165DFF;
+      animation: spinner 0.8s linear infinite;
+    }
+    @keyframes spinner {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body class="font-inter bg-gray-50 text-dark">
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed w-full bg-white/90 backdrop-blur-sm z-50 transition-all duration-300 shadow-sm">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- 品牌Logo -->
+        <a href="#" class="flex items-center space-x-2">
+          <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-white">
+            <i class="fa fa-code text-xl"></i>
+          </div>
+          <span class="text-xl font-bold text-primary">HM工作室</span>
+        </a>
+
+        <!-- 桌面端导航 -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="#home" class="text-gray-700 hover:text-primary transition-colors">首页</a>
+          <a href="#apps" class="text-gray-700 hover:text-primary transition-colors">旧版迷你下载</a>
+          <a href="#about" class="text-gray-700 hover:text-primary transition-colors">关于黑喵</a>
+          <a href="#contact" class="text-gray-700 hover:text-primary transition-colors">加入Q群</a>
+        </nav>
+
+        <!-- 功能按钮组 -->
+        <div class="flex items-center space-x-4">
+          <button id="publishBtn" class="hidden md:block px-4 py-2 bg-primary text-white rounded-lg btn-hover">
+            <i class="fa fa-upload mr-2"></i>发布迷你世界
+          </button>
+          <button id="loginBtn" class="px-4 py-2 border border-primary text-primary rounded-lg hover:bg-primary/5 transition-colors">
+            <i class="fa fa-user mr-2"></i>登录
+          </button>
+          <!-- 移动端菜单按钮 -->
+          <button id="mobileMenuBtn" class="md:hidden text-gray-700 focus:outline-none">
+            <i class="fa fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 移动端导航菜单 -->
+    <div id="mobileMenu" class="md:hidden hidden bg-white border-t fade-in">
+      <div class="container mx-auto px-4 py-3 space-y-3">
+        <a href="#home" class="block py-2 text-gray-700 hover:text-primary">首页</a>
+        <a href="#apps" class="block py-2 text-gray-700 hover:text-primary">迷你世界下载</a>
+        <a href="#about" class="block py-2 text-gray-700 hover:text-primary">关于我们</a>
+        <a href="#contact" class="block py-2 text-gray-700 hover:text-primary">联系我们</a>
+        <button id="mobilePublishBtn" class="w-full py-2 bg-primary text-white rounded-lg btn-hover">
+          <i class="fa fa-upload mr-2"></i>发布迷你世界
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 英雄区域 -->
+  <section id="home" class="pt-32 pb-20 bg-gradient-to-b from-white to-gray-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center">
+        <div class="md:w-1/2 mb-10 md:mb-0 fade-in">
+          <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight text-dark">
+            打造优质<span class="text-primary">迷你</span>，<br>体验最佳迷你
+          </h1>
+          <p class="mt-6 text-lg text-secondary max-w-lg">
+            HM工作室专注于迷你世界老版本二创，修复等，让大家能更好的体验迷你世界老版本
+          </p>
+          <div class="mt-8 flex flex-col sm:flex-row gap-4">
+            <a href="#apps" class="px-6 py-3 bg-primary text-white rounded-lg btn-hover text-center">
+              <i class="fa fa-download mr-2"></i>浏览迷你世界
+            </a>
+            <a href="#publish" class="px-6 py-3 border border-primary text-primary rounded-lg hover:bg-primary/5 transition-colors text-center">
+              <i class="fa fa-rocket mr-2"></i>发布你的迷你世界
+            </a>
+          </div>
+        </div>
+        <div class="md:w-1/2 fade-in" style="animation-delay: 0.3s">
+          <div class="relative">
+            <div class="absolute -inset-1 bg-gradient-to-r from-primary/30 to-primary/10 rounded-2xl blur-lg"></div>
+            <img src="F:\新建文件夹 (2)\400" alt="应用展示" class="relative rounded-2xl shadow-xl w-full object-cover h-[300px] sm:h-[400px]">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 应用库区域 -->
+  <section id="apps" class="py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark">迷你世界</h2>
+        <p class="mt-4 text-secondary max-w-2xl mx-auto">
+          创作优质迷你世界，满足你的需求，所有迷你世界均经过安全检测
+        </p>
+      </div>
+
+      <!-- 应用筛选 -->
+      <div class="flex flex-wrap justify-center gap-4 mb-10">
+        <button class="px-4 py-2 bg-primary text-white rounded-full btn-hover">全部应用</button>
+        <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition-colors">二创迷你</button>
+        <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition-colors">旧版迷你</button>
+        <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition-colors">迷你新闻</button>
+        <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition-colors">实用软件</button>
+      </div>
+
+      <!-- 应用列表 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 应用卡片1 -->
+        <div class="bg-white rounded-xl border border-gray-100 card-shadow hover:border-primary/30 transition-all duration-300">
+          <div class="relative h-48 overflow-hidden rounded-t-xl">
+            <img src="F:\新建文件夹 (2)\123.jpg" alt="应用截图" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+            <div class="absolute top-4 right-4 bg-primary/90 text-white text-xs px-2 py-1 rounded-full">二创迷你</div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xl font-semibold">HM版迷你世界0.10.8</h3>
+              <span class="text-sm text-gray-500">版本号：0.10.8</span>
+            </div>
+            <p class="text-secondary text-sm mb-4 line-clamp-2">
+              黑喵二创的迷你世界0.10.8，加入了0.44.2的配方，模型，让玩家更熟悉
+            </p>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center">
+                <i class="fa fa-star text-yellow-400"></i>
+                <span class="ml-1 text-sm">4.8</span>
+                <span class="ml-2 text-sm text-gray-500">(1.2k+ 下载)</span>
+              </div>
+              <span class="text-xs text-gray-500">2024-05-18</span>
+            </div>
+            <button class="w-full py-2 bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors flex items-center justify-center">
+              <i class="fa fa-download mr-2"></i>立即下载
+            </button>
+          </div>
+        </div>
+
+        <!-- 应用卡片2 -->
+        <div class="bg-white rounded-xl border border-gray-100 card-shadow hover:border-primary/30 transition-all duration-300">
+          <div class="relative h-48 overflow-hidden rounded-t-xl">
+            <img src="F:\新建文件夹 (2)\456.jpg" alt="应用截图" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+            <div class="absolute top-4 right-4 bg-purple-500/90 text-white text-xs px-2 py-1 rounded-full">二创迷你</div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xl font-semibold">迷你世界0.0.5</h3>
+              <span class="text-sm text-gray-500">版本号：0.0.5</span>
+            </div>
+            <p class="text-secondary text-sm mb-4 line-clamp-2">
+              黑喵二创的迷你世界，是0.7.5模仿的一款远古版本的游戏，该版本添加了远古版本的物品，生物更贴近迷你早年版本
+            </p>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center">
+                <i class="fa fa-star text-yellow-400"></i>
+                <span class="ml-1 text-sm">4.6</span>
+                <span class="ml-2 text-sm text-gray-500">(3.5k+ 下载)</span>
+              </div>
+              <span class="text-xs text-gray-500">2024-04-25</span>
+            </div>
+            <button class="w-full py-2 bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors flex items-center justify-center">
+              <i class="fa fa-download mr-2"></i>立即下载
+            </button>
+          </div>
+        </div>
+
+        <!-- 应用卡片3 -->
+        <div class="bg-white rounded-xl border border-gray-100 card-shadow hover:border-primary/30 transition-all duration-300">
+          <div class="relative h-48 overflow-hidden rounded-t-xl">
+            <img src="F:\新建文件夹 (2)\789.jpg" alt="应用截图" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+            <div class="absolute top-4 right-4 bg-green-500/90 text-white text-xs px-2 py-1 rounded-full">旧版迷你</div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xl font-semibold">迷你世界0.44.2纯净版</h3>
+              <span class="text-sm text-gray-500">版本号：0.44.2</span>
+            </div>
+            <p class="text-secondary text-sm mb-4 line-clamp-2">
+              黑喵制作的迷你世界，修复了无法登录，联机等一些已知问题。原汁原味，适合老玩家回忆
+            </p>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center">
+                <i class="fa fa-star text-yellow-400"></i>
+                <span class="ml-1 text-sm">4.9</span>
+                <span class="ml-2 text-sm text-gray-500">(2.8k+ 下载)</span>
+              </div>
+              <span class="text-xs text-gray-500">2024-06-03</span>
+            </div>
+            <button class="w-full py-2 bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors flex items-center justify-center">
+              <i class="fa fa-download mr-2"></i>立即下载
+            </button>
+          </div>
+        </div>
+
+ <!-- 应用卡片4 -->
+<div class="bg-white rounded-xl border border-gray-100 card-shadow hover:border-primary/30 transition-all duration-300">
+  <div class="relative h-48 overflow-hidden rounded-t-xl">
+    <!-- 替换为本地图片路径 -->
+    <img src="F:\新建文件夹 (2)\封面.png" alt="黑喵世界截图" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+    <div class="absolute top-4 right-4 bg-blue-500/90 text-white text-xs px-2 py-1 rounded-full">二创迷你</div>
+  </div>
+  <div class="p-6">
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="text-xl font-semibold">黑喵世界（敬请期待）</h3>
+      <span class="text-sm text-gray-500">版本号：0.44.2</span>
+    </div>
+    <p class="text-secondary text-sm mb-4 line-clamp-2">
+      黑喵二创的迷你世界，该迷你还未开发，敬请期待！
+    </p>
+    <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center">
+        <i class="fa fa-star text-yellow-400"></i>
+        <span class="ml-1 text-sm">4.9</span>
+        <span class="ml-2 text-sm text-gray-500">(1.8k+ 预约)</span>
+      </div>
+      <span class="text-xs text-gray-500">开发中</span>
+    </div>
+    <!-- 改为预约按钮（适配“敬请期待”状态） -->
+    <button class="w-full py-2 bg-amber-100 text-amber-600 rounded-lg hover:bg-amber-200 transition-colors flex items-center justify-center">
+      <i class="fa fa-calendar mr-2"></i>立即预约
+    </button>
+    <div class="download-progress w-full mt-2 hidden" style="--progress: 0%"></div>
+  </div>
+</div>
